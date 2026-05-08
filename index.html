@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DNA & RNA Sequence Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">CSC 442 Computational Biology</p>
+        <h1>DNA & RNA Sequence Analyzer</h1>
+        <p class="lede">
+          Enter a nucleotide sequence and follow it from detection through transcription,
+          translation, amino acids, protein properties, and database matching.
+        </p>
+      </div>
+      <div class="status-pill" id="sequenceStatus">Waiting for sequence</div>
+    </header>
+
+    <main class="layout">
+      <section class="input-panel" aria-labelledby="inputTitle">
+        <div class="section-heading">
+          <span class="step-number">1</span>
+          <div>
+            <h2 id="inputTitle">Sequence Input</h2>
+            <p>Type, paste, upload, or drag a .txt/.fasta sequence file.</p>
+          </div>
+        </div>
+
+        <label for="sequenceInput">DNA or RNA sequence</label>
+        <textarea id="sequenceInput" spellcheck="false" placeholder="Example: ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG"></textarea>
+
+        <div class="input-actions">
+          <label class="file-button" for="fileInput">Upload file</label>
+          <input id="fileInput" type="file" accept=".txt,.fasta,.fa,.fna,.rna,.dna,text/plain">
+          <button id="sampleDna" type="button">Sample DNA</button>
+          <button id="sampleRna" type="button">Sample RNA</button>
+          <button id="clearInput" type="button">Clear</button>
+        </div>
+
+        <div id="dropZone" class="drop-zone">
+          <strong>Drop sequence file here</strong>
+          <span>FASTA headers are removed automatically.</span>
+        </div>
+
+        <div id="dnaStrandOptions" class="strand-options" hidden>
+          <h3>DNA strand type</h3>
+          <label>
+            <input type="radio" name="strandType" value="coding" checked>
+            Non-template / coding / sense strand
+          </label>
+          <label>
+            <input type="radio" name="strandType" value="template">
+            Template / antisense strand
+          </label>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-live="polite">
+        <div id="emptyState" class="empty-state">
+          <h2>Paste a sequence to begin</h2>
+          <p>The analyzer will validate the letters, detect DNA or RNA, and explain each biological step in plain English.</p>
+        </div>
+
+        <div id="results" hidden>
+          <article class="result-block" id="detectionBlock">
+            <div class="section-heading">
+              <span class="step-number">2</span>
+              <h2>Sequence Detection</h2>
+            </div>
+            <div id="detectionResult"></div>
+          </article>
+
+          <article class="result-block" id="transcriptionBlock">
+            <div class="section-heading">
+              <span class="step-number">3</span>
+              <h2>Transcription</h2>
+            </div>
+            <div id="transcriptionResult"></div>
+          </article>
+
+          <article class="result-block" id="translationBlock">
+            <div class="section-heading">
+              <span class="step-number">4</span>
+              <h2>Translation</h2>
+            </div>
+            <div id="translationResult"></div>
+          </article>
+
+          <article class="result-block" id="aminoBlock">
+            <div class="section-heading">
+              <span class="step-number">5</span>
+              <h2>Amino Acids</h2>
+            </div>
+            <div id="aminoResult"></div>
+          </article>
+
+          <article class="result-block" id="proteinBlock">
+            <div class="section-heading">
+              <span class="step-number">6</span>
+              <h2>Protein & Database Lookup</h2>
+            </div>
+            <div id="proteinResult"></div>
+            <div class="lookup-actions">
+              <button id="lookupButton" type="button">Search UniProt</button>
+              <span id="lookupStatus"></span>
+            </div>
+            <div id="lookupResult"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
